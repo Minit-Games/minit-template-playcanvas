@@ -100,17 +100,9 @@ export async function createScene(canvas, { onTap, onBounce }) {
 		shadowResolution: 1024,
 		shadowDistance: 30,
 	});
-	// A directional light shines along its local -Z, so a POSITIVE x-euler
-	// tilts that vector upward. (52, 28, 0) gave forward = [-0.29, +0.79,
-	// -0.54] -- aimed at the sky, lighting nothing, leaving the scene on
-	// ambient alone and looking flat and unlit. Negative pitch points it down.
-	// Raked shallow rather than dropped straight down. A steep light gives the
-	// ground (normals pointing up) almost all of it and the ball's
-	// camera-facing side almost none, which reads as a bright field with a
-	// dark blob sitting on it. Coming in low over the camera's shoulder lights
-	// the face the player is actually looking at, and throws a long shadow
-	// that sells the ball's height above the grass.
-	light.setEulerAngles(-34, 22, 0);
+	// A directional light shines along its local -Y; this tilts it down and away
+	// from the camera so it lights the ball's camera-facing side.
+	light.setEulerAngles(52, 28, 0);
 	app.root.addChild(light);
 
 	const ground = new Entity('ground');
@@ -123,7 +115,7 @@ export async function createScene(canvas, { onTap, onBounce }) {
 	const ball = new Entity('ball');
 	ball.addComponent('render', {
 		type: 'sphere',
-		material: material([0.92, 0.21, 0.24], { shininess: 55 }),
+		material: material([0.92, 0.21, 0.24], { shininess: 0.55 }),
 		castShadows: true,
 	});
 	ball.setLocalScale(BALL_RADIUS * 2, BALL_RADIUS * 2, BALL_RADIUS * 2);

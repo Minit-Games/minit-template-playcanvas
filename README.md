@@ -144,7 +144,7 @@ first one poisons the pass. Check the console before touching the values.
 **`new Application(...)` costs about 800 KB.** The all-in-one constructor
 registers every component system and resource handler that exists, none of
 which Rollup can then drop: 2.3 MB. Declaring only the systems the scene uses,
-via `AppBase` + `AppOptions`, builds the same game at 1.46 MB. The trade is
+via `AppBase` + `AppOptions`, builds the same game at 1.54 MB. The trade is
 that `createGraphicsDevice` is async, and top-level `await` is not available at
 the Safari 15 target — hence the `boot()` wrapper in `src/main.js`.
 
@@ -167,5 +167,5 @@ Most are enforced by `tools/check-meta.mjs` on every build.
   ball's side and ceiling limits are projected from the camera every frame,
   because how much world fits on screen depends on the field of view, the
   ball's distance and the viewport shape, not on a percentage.
-- **Size.** 1.46 MB, 520 KB zipped. Over the "well under 1 MB" guidance and far
+- **Size.** 1.54 MB, 553 KB zipped. Over the "well under 1 MB" guidance and far
   under the 5 MB ceiling; a 3D engine costs what it costs.
